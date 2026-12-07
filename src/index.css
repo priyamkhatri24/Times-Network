@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/*
+  Font Configuration — Cartio & Montserrat
+  To activate a licensed local Cartio webfont file, drop Cartio-Regular.woff2 /
+  Cartio-SemiBold.woff2 into /public/fonts/ and uncomment the @font-face rules below.
+  Cormorant Garamond provides an immediate editorial flared display fallback matching
+  the Healthverse wordmark architecture.
+
+  @font-face {
+    font-family: 'Cartio';
+    src: url('/fonts/Cartio-Regular.woff2') format('woff2');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+*/
+
+@theme {
+  --font-display: 'Cartio', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+
+  /* Regal Burnished Bronze Theme (#A7713A) */
+  --color-hv-bronze: #A7713A;
+  --color-hv-bronze-dark: #87582A;
+  --color-hv-bronze-deep: #6D441D;
+  --color-hv-bronze-light: #D6A570;
+  --color-hv-obsidian: #15110D;
+  --color-hv-obsidian-soft: #211B14;
+  --color-hv-canvas: #FAF8F5;
+  --color-hv-surface: #F2ECE4;
+  --color-hv-ink: #18130E;
+  --color-hv-muted: #594D42;
+  --color-hv-border: #E4DACD;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--color-hv-ink);
+    background-color: var(--color-hv-canvas);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* High-contrast accessible keyboard focus ring */
+  :focus-visible {
+    outline: 2px solid #A7713A;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Monochrome black brand mark treatment for high-contrast light editorial badges */
+.brand-logo-mono {
+  filter: grayscale(100%) brightness(0);
+}
+
+/* Lifts Herbalife botanical green inside the transparent white logo on dark obsidian surfaces */
+.brand-logo-on-dark {
+  filter: brightness(1.32) saturate(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
